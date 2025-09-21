@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardioGuard - Heart Health Assessment</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="home.html"><img src="logo.png" alt="CardioSafe Logo" class="logo1"></a>
+            </div>
+            <div class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="aboutus.html">About Us</a>
+                <a href="contactus.html">Contact Us</a>
+                <a href="login.html" class="login-btn">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="page-header">        
+    </section>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Heart Health Assessment</h1>
+            <p>Advanced AI-powered analysis to help detect potential heart attack risks and provide personalized health
+                recommendations</p>
+        </section>
+
+        <section class="form-section">
+            <h2>Personal & Health Information</h2>
+            <form id="heartForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" name="age" min="1" max="120" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">Date of Birth *</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" rows="3" placeholder="Enter your full address"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="heartHistory">History of Heart Attacks *</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="heartYes" name="heartHistory" value="yes" required>
+                            <label for="heartYes">Yes</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="heartNo" name="heartHistory" value="no" required>
+                            <label for="heartNo">No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="bloodPressure">Blood Pressure (systolic/diastolic)</label>
+                        <input type="text" id="bloodPressure" name="bloodPressure" placeholder="e.g., 120/80">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cholesterol">Cholesterol Level (mg/dL)</label>
+                        <input type="number" id="cholesterol" name="cholesterol" placeholder="e.g., 200">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="diabetes">Diabetes</label>
+                        <select id="diabetes" name="diabetes">
+                            <option value="no">No</option>
+                            <option value="type1">Type 1</option>
+                            <option value="type2">Type 2</option>
+                            <option value="prediabetes">Pre-diabetes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="smoking">Smoking Status</label>
+                        <select id="smoking" name="smoking">
+                            <option value="never">Never</option>
+                            <option value="former">Former Smoker</option>
+                            <option value="current">Current Smoker</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="symptoms">Current Symptoms (if any)</label>
+                    <textarea id="symptoms" name="symptoms" rows="3"
+                        placeholder="Describe any chest pain, shortness of breath, fatigue, etc."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="medicalFile">Upload Medical File (PDF)</label>
+                    <div class="file-upload">
+                        <input type="file" id="medicalFile" name="medicalFile" accept=".pdf">
+                        <label for="medicalFile" class="file-upload-label">
+                            <span>📄</span>
+                            <span id="fileLabel">Choose PDF file or drag and drop</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="loading" id="loading">Analyzing your health data...</div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">Analyze Health Risk</button>
+            </form>
+        </section>
+
+        <section class="results-section" id="resultsSection">
+            <div class="risk-indicator">
+                <div class="risk-level" id="riskLevel">Risk Level: Calculating...</div>
+                <p id="riskDescription"></p>
+            </div>
+
+            <div class="recommendations" id="recommendations">
+                <h3>Personalized Recommendations</h3>
+                <ul id="recommendationsList">
+                </ul>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="download-btn" id="downloadPdf">📄 Download PDF Report</button>
+            </div>
+        </section>
+    </main>
+
+
+    <footer>
+        <div class="footer-container">
+            <div class="col">
+                <img src="logo.png" alt="logo">
+                <div class="follow">
+                    <h4>Follow Us</h4>
+                    <div class="icon">
+                        <i class="fab fa-facebook-f"></i>
+                        <i class="fab fa-twitter"></i>
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-pinterest-p"></i>
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <h4>About</h4>
+                <a href="#">About us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Contact Us</a>
+            </div>
+
+            <div class="col">
+                <h4>My Account</h4>
+                <a href="#">Sign In</a>
+                <a href="#">View Reports</a>
+                <a href="#">My Saved Assessments</a>
+                <a href="#">Help</a>
+            </div>
+
+            <div class="col install">
+                <h4>Install App</h4>
+                <p>From App Store or Google Play</p>
+                <div class="row">
+                    <img src="app.jpg" alt="">
+                    <img src="play.jpg" alt="">
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>© 2025, Thunder Store, E-Commerce Store</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
